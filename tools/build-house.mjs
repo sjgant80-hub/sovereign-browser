@@ -48,7 +48,7 @@ const idea = part('The one idea'), wall = part('The honest wall');
 const ideaLong = idea.html.match(/<p style="max-width:66ch[^>]*>[\s\S]*?<\/p>/)[0];
 const CAPTION = '<p class="sub">Free text. Deliberately never read by the kernel.</p>';
 if (!idea.html.includes(CAPTION)) throw new Error('the lab lost its caption');
-const ideaGlass = idea.html.replace(OTP_OLD, OTP_NEW).replace(CAPTION, '<p class="sub">Free text. The checker never reads it.</p>').replace(ideaLong, '<p class="plain">The AI agent can be tricked into wanting anything. The checker never reads what the agent says it is doing. It decides from what was really seen: which button, which field, what amount, which site.</p>\n<details class="fold"><summary>The original words for this box</summary><div class="legacy">' + ideaLong + CAPTION + '</div></details>');
+const ideaGlass = idea.html.replace(OTP_OLD, OTP_NEW).replace(CAPTION, '<p class="sub">Free text. The checker never reads it.</p>').replace(ideaLong, '<p class="plain">The AI agent can be tricked into wanting anything. The checker never reads what the agent says it is doing. It decides from what was really seen: which button, which field, what amount, which site.</p>\n<details class="fold"><summary>This box’s original description, word for word</summary><div class="legacy">' + ideaLong + CAPTION + '</div></details>');
 const headerFolded = header.replace(/<h1>([\s\S]*?)<\/h1>/, '<p class="was-h1"><b>$1</b></p>');
 
 // ---- the gate status the README carries (CI checks it against a real run on every push) ----------------------------
@@ -132,7 +132,7 @@ ${wayback}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">One AI agent you own, held by a checker</p>
-    <h1>It decides from what it saw. <em>Never from what it was told.</em></h1>
+    <h1>The checker decides from what it saw. <em>Never from what the agent says.</em></h1>
     <p class="lede reveal">sovereign-browser is the safety core for an AI agent that uses websites for you. Before any click, a small checker decides: allow, ask you, or block. You can try to trick it here.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">${testsN} tests · ${killed} of ${total} planted breaks caught · point at the crystal</p>
@@ -171,7 +171,7 @@ ${wayback}
     <h2 class="claim reveal">This is the safety core. <b>It is not a browser.</b></h2>
     <p class="sub reveal">It does not draw web pages. It is the checker, plus the rules a real browser wrap must follow. The promise holds only as far as the bridge reports what it saw truly.</p>
     <p class="sub reveal">This page proves the checker, because it is the real one. It does not prove a browser wrap, the bridge, or a live site.</p>
-    <details class="fold"><summary>The honest wall, word for word</summary><div class="legacy">${wall.html}</div></details>
+    <details class="fold"><summary>The honest wall in the old page’s own words</summary><div class="legacy">${wall.html}</div></details>
   </div>
 </section>
 
@@ -198,18 +198,18 @@ ${wayback}
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It is not a browser. It is the safety core and the rules a real browser wrap must follow.</p>
       <p>This page proves the checker works as described, because it is the real one. It does not prove a live site.</p>
-      <p>No outside team uses it yet.</p></div></details>
+      <p>No outside team uses this checker yet.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>The checker is only as good as what it is told was seen. A bridge that misreads a page feeds it wrong facts.</p>
       <p>A new kind of event the checker has not been taught is blocked by default, which can be annoying.</p>
-      <p>Caps and consent are set by you. Set them too loose and the agent can do more than you meant.</p></div></details>
+      <p>You set the caps (the most the agent may spend, per site and in total) and give consent (a yes for one action). Set the caps too high and the agent can do more than you meant.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
       <p>The checker on this page runs in your browser. It sends nothing anywhere.</p>
       <p>The code is open under the MIT licence. It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
       <p>This page was rebuilt to the house standard. Every part of the old page is here, one click away. The honest wall stays in view.</p>
-      <p>The rebuild found one fault in the old page and fixed it. Its “one-time code” choice in the box sent the wrong field name, so the checker saw an ordinary field and showed allow. It now sends the name a real browser uses, and the checker blocks it. A test now runs every choice in that box through the checker.</p>
+      <p>The rebuild found one fault in the old page and fixed it: its “one-time code” choice in the box sent the wrong field name, so the checker saw an ordinary field and showed allow. It now sends the name a real browser uses, and the checker blocks it. A test now runs every choice in that box through the checker.</p>
       <p>The checker, its code and the way the page is built from it were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>
@@ -218,8 +218,8 @@ ${wayback}
 
 <section class="pad" id="full">
   <div class="wrap">
-    <p class="kline reveal">Every detail is still here</p>
-    <h2 class="claim reveal">Every part in full. <b>One click opens each.</b></h2>
+    <p class="kline reveal">The rest of the old page</p>
+    <h2 class="claim reveal">Every part of the old page, in full. <b>Press a title to open it.</b></h2>
 ${folds}
   </div>
 </section>

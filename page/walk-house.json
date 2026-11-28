@@ -1,0 +1,56 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "9d8c9faf76106aeffd544ce7fdb3b76f15313b890550d411b3a98214dbe9697e",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 2,
+ "readings": 8,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"It decides from what it saw\": what is \"it\"? (three buyers)",
+   "why": "The heading now names it: the checker decides from what it saw, never from what the agent says."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The original words for this box\" and \"The honest wall, word for word\" were unclear.",
+   "why": "They now say: this box's original description, word for word; the honest wall in the old page's own words."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"No outside team uses it yet\": uses what? (all four buyers)",
+   "why": "It now names the checker."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Caps and consent\" were not explained (all four buyers).",
+   "why": "It now says what they are: caps are the most the agent may spend, per site and in total; consent is a yes for one action."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The rebuild found one fault\" did not say which.",
+   "why": "The same sentence now goes straight on to name it: the one-time code choice that sent the wrong field name."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Every detail is still here. One click opens each\" was vague.",
+   "why": "It now says: the rest of the old page, every part in full; press a title to open it."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"The one idea\" is not elaborated.",
+   "why": "It is the old page's own heading for the lab; the plain line under it says the idea in full."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Said straight\" ends abruptly.",
+   "why": "It is the label of the limits section; the section's expanders follow it."
+  }
+ ]
+}
