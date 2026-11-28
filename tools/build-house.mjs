@@ -56,7 +56,7 @@ const killed = modules.reduce((a, m) => a + m.killed, 0), total = modules.reduce
 const receipts = [
   { n: `<span class="now">${testsN}</span><span class="was" style="font-size:.42em"> tests</span>`, lab: 'run on every change. The count on this page is the one CI checks against a real run.', src: 'README.md', what: 'the gate status, checked by CI' },
   { n: `<span class="${cleanAll ? 'now' : 'bad'}">${killed}</span><span class="was" style="font-size:.42em"> of ${total}</span>`, lab: `planted breaks in its own code that its tests caught. ${equiv === 0 ? 'None were left.' : `The ${equiv === 1 ? 'one left changes nothing' : equiv + ' left change nothing'}, and it was reviewed.`}`, src: 'konomi/run-gate.mjs', what: 'the gate' },
-  { n: '<span class="bad">0</span>', lab: 'browser wraps built here. This repository is the safety core, not a browser. The page proves the checker, not a live site.', src: '#wall', what: 'the honest wall' },
+  { n: '<span class="wait">0</span>', lab: 'browser wraps built here. This repository is the safety core, not a browser. The page proves the checker, not a live site.', src: '#wall', what: 'the honest wall' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 const ROLE = {
@@ -122,7 +122,7 @@ ${LOCAL_CSS.trim()}
 ${wayback}
 <main id="top">
 <header class="hero">
-  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's tested parts: cyan when every break was caught, red for what is not built here."></canvas>
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's tested parts: cyan when every break was caught, gold for what is not built here."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">One AI agent you own, held by a checker</p>

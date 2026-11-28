@@ -30,10 +30,10 @@ test('house: every old id, the way-back link and the module script are kept, and
   const have = flat(tpl), lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body'))).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
   assert.deepEqual(lost, []);
 });
-test('house: the honest wall is in view, and the red receipt says no browser wrap is built here', () => {
+test('house: the honest wall is in view, and the gold receipt says no browser wrap is built here', () => {
   let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
   assert.match(open, /<section class="pad" id="wall">[\s\S]*?It is not a browser\./);
-  assert.match(open, /<span class="bad">0<\/span><\/div><div class="lab">browser wraps built here/);
+  assert.match(open, /<span class="wait">0<\/span><\/div><div class="lab">browser wraps built here/);
 });
 test('house: the credit line, the supplier and the name Kar are on the page', () => {
   const t = flat(html);
