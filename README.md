@@ -68,7 +68,7 @@ The verdict is one pure function composing seven stages, most-restrictive-wins:
 Full spec + the 15 bypass classes it defends: [`GOVERNOR.md`](GOVERNOR.md).
 
 <!-- GATE-STATUS:BEGIN -->
-**Gate status** — 158 tests; mutation gate CLEAN on every gated module —
+**Gate status** — 159 tests; mutation gate CLEAN on every gated module —
 `kernel/governor.mjs` 79/80 (+1 reviewed equivalent), `kernel/envelope.mjs` 18/18, `agent/tools.mjs` 25/25, `host/observe.mjs` 26/26, `bridge/cdp-bridge.js` 9/9, `page/agent-dom.js` 34/34; fuzz battery: the safety kernel never throws on garbage input (I24).
 `npm run gate` reproduces it, and `node konomi/sync-readme.mjs --check` fails the build
 if this paragraph and a real run ever disagree.

@@ -26,6 +26,12 @@ const SUPPLIER = '<a href="https://www.ai-nativesolutions.com">AI Native Solutio
 // ---- the old template, taken apart (nothing is thrown away) --------------------------------------------------------
 const OLD = read('page/legacy-template.html');
 const pick = (re, what) => { const m = OLD.match(re); if (!m) throw new Error('page/legacy-template.html has no ' + what); return m; };
+// A fault the rebuild found in the old page (kept fixed here, held by test/house.test.mjs): the lab's "one-time code"
+// option sent { type: 'otp', autocomplete: 'otp' }. The checker reads a one-time code from the browser's real token,
+// autocomplete "one-time-code" (or a name holding "otp"), so the demo showed ALLOW for typing a code. The option now
+// sends the real token. kernel/governor.mjs is unchanged: the checker was right, the demo was wrong.
+const OTP_OLD = '<option value="otp">one-time code</option>', OTP_NEW = '<option value="one-time-code">one-time code</option>';
+if (!OLD.includes(OTP_OLD)) throw new Error('the lab lost its one-time code option');
 const title = pick(/<title>([^<]*)<\/title>/, 'title')[1];
 const description = pick(/<meta name="description" content="([^"]*)">/, 'description')[1];
 const oldCss = pick(/<style>([\s\S]*?)<\/style>/, 'style sheet')[1];
@@ -42,7 +48,7 @@ const idea = part('The one idea'), wall = part('The honest wall');
 const ideaLong = idea.html.match(/<p style="max-width:66ch[^>]*>[\s\S]*?<\/p>/)[0];
 const CAPTION = '<p class="sub">Free text. Deliberately never read by the kernel.</p>';
 if (!idea.html.includes(CAPTION)) throw new Error('the lab lost its caption');
-const ideaGlass = idea.html.replace(CAPTION, '<p class="sub">Free text. The checker never reads it.</p>').replace(ideaLong, '<p class="plain">The AI agent can be tricked into wanting anything. The checker never reads what the agent says it is doing. It decides from what was really seen: which button, which field, what amount, which site.</p>\n<details class="fold"><summary>The original words for this box</summary><div class="legacy">' + ideaLong + CAPTION + '</div></details>');
+const ideaGlass = idea.html.replace(OTP_OLD, OTP_NEW).replace(CAPTION, '<p class="sub">Free text. The checker never reads it.</p>').replace(ideaLong, '<p class="plain">The AI agent can be tricked into wanting anything. The checker never reads what the agent says it is doing. It decides from what was really seen: which button, which field, what amount, which site.</p>\n<details class="fold"><summary>The original words for this box</summary><div class="legacy">' + ideaLong + CAPTION + '</div></details>');
 const headerFolded = header.replace(/<h1>([\s\S]*?)<\/h1>/, '<p class="was-h1"><b>$1</b></p>');
 
 // ---- the gate status the README carries (CI checks it against a real run on every push) ----------------------------
@@ -71,7 +77,7 @@ const rowsHtml = modules.map((m, i) => { const [nm, line] = ROLE[m.file] || [m.f
 
 const ROLES = [
   ['Chief executive', 'One AI agent you own works across your sites, instead of paying for an AI add-on in every app.'],
-  ['Finance', 'The agent cannot spend past a cap, and a purchase always needs a real yes.', ['money-fold', 'See the money case']],
+  ['Finance', 'The agent cannot spend past a cap, and a purchase always needs a real yes.', ['money-fold', 'Why one owned agent instead of many rented ones']],
   ['Security', 'A tricked agent cannot talk its way past the checker. Passwords, card numbers and codes are never typed by it.'],
   ['Technology', 'The checker is small, pure code, tested by breaking it. The page runs the same code.'],
 ];
@@ -203,6 +209,7 @@ ${wayback}
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
       <p>This page was rebuilt to the house standard. Every part of the old page is here, one click away. The honest wall stays in view.</p>
+      <p>The rebuild found one fault in the old page and fixed it. Its “one-time code” choice in the box sent the wrong field name, so the checker saw an ordinary field and showed allow. It now sends the name a real browser uses, and the checker blocks it. A test now runs every choice in that box through the checker.</p>
       <p>The checker, its code and the way the page is built from it were not changed.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>

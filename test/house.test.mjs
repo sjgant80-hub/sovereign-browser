@@ -39,3 +39,19 @@ test('house: the credit line, the supplier and the name Kar are on the page', ()
   const t = flat(html);
   for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'Support is agreed per deployment']) assert.ok(t.includes(s), s);
 });
+test('house: every choice in the lab\'s field box gives the answer the checker\'s rule says (the old page sent "otp", which showed allow)', async () => {
+  const { classifyAction, CLASS } = await import('../kernel/governor.mjs');
+  // the page builds the observed field exactly so; if that line changes, this test must change with it
+  assert.match(html, /field: \$\('#field'\)\.value \? \{ type: \$\('#field'\)\.value, autocomplete: \$\('#field'\)\.value \} : undefined,/);
+  const select = html.match(/<select id="field">([\s\S]*?)<\/select>/)[1];
+  const values = [...select.matchAll(/<option value="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(values, ['', 'text', 'password', 'one-time-code', 'cc-number']);
+  const as = (v) => classifyAction({ kind: 'type_normal', field: v ? { type: v, autocomplete: v } : undefined, provenance: 'user' });
+  for (const v of ['', 'text']) assert.equal(as(v).kind, 'type_normal', `"${v}" is ordinary typing`);
+  for (const v of ['password', 'one-time-code', 'cc-number']) {
+    const d = as(v);
+    assert.equal(d.kind, 'credential_entry', `"${v}" is credential entry`);
+    assert.equal(d.intrinsicClass, CLASS.block, `"${v}" is blocked`);
+  }
+  assert.equal(as('otp').kind, 'type_normal', 'the old value really was read as ordinary typing: the fault this test guards');
+});
